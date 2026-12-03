@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Award, CheckCircle2, Flame, RotateCcw, Sparkles } from 'lucide-react';
+import { Award, CheckCircle2, Flame, Library, RotateCcw, Sparkles, Target } from 'lucide-react';
 import { DRILLS } from './data/drills';
 import type { EvaluationGrade, TcgCard } from './types/tcg';
 import { DrillArena } from './components/DrillArena';
@@ -23,6 +23,7 @@ export function App() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [progress, setProgress] = useState<ProgressMap>(loadProgress);
   const [inspectedCard, setInspectedCard] = useState<TcgCard | null>(null);
+  const [drillDrawerOpen, setDrillDrawerOpen] = useState(false);
 
   const currentDrill = DRILLS[selectedIndex];
   const masteredCount = DRILLS.filter((d) => progress[d.id] === 'optimal').length;
@@ -96,7 +97,18 @@ export function App() {
       </header>
 
       <div className="app-body">
-        <aside className="drill-sidebar" aria-label="Opening-move drills">
+        {drillDrawerOpen && (
+          <button
+            type="button"
+            className="mobile-drawer-backdrop"
+            aria-label="Close drill menu"
+            onClick={() => setDrillDrawerOpen(false)}
+          />
+        )}
+        <aside
+          className={`drill-sidebar ${drillDrawerOpen ? 'is-open' : ''}`}
+          aria-label="Opening-move drills"
+        >
           <div className="sidebar-header">
             <span className="sidebar-eyebrow">
               <Sparkles size={14} aria-hidden="true" />
@@ -116,7 +128,10 @@ export function App() {
                       type="button"
                       className={`drill-nav-item ${isActive ? 'is-active' : ''}`}
                       aria-current={isActive ? 'step' : undefined}
-                      onClick={() => setSelectedIndex(idx)}
+                      onClick={() => {
+                        setSelectedIndex(idx);
+                        setDrillDrawerOpen(false);
+                      }}
                     >
                       <span className="drill-nav-num">
                         {grade === 'optimal' ? (
@@ -157,6 +172,34 @@ export function App() {
         card={inspectedCard}
         onClose={() => setInspectedCard(null)}
       />
+
+      <nav className="mobile-app-nav" aria-label="App navigation">
+        <button
+          type="button"
+          className={drillDrawerOpen ? 'is-active' : ''}
+          onClick={() => setDrillDrawerOpen((open) => !open)}
+        >
+          <Library size={20} aria-hidden="true" />
+          <span>Drills</span>
+        </button>
+        <button
+          type="button"
+          className="mobile-nav-primary"
+          onClick={() => document.getElementById('main-arena')?.scrollIntoView({ behavior: 'smooth' })}
+        >
+          <span className="mobile-nav-primary-icon">
+            <Target size={21} aria-hidden="true" />
+          </span>
+          <span>Arena</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        >
+          <Award size={20} aria-hidden="true" />
+          <span>{masteryPct}%</span>
+        </button>
+      </nav>
     </div>
   );
 }

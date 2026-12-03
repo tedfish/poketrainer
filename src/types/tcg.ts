@@ -40,6 +40,8 @@ export interface TcgCard {
   effectText?: string;
   strategicRole: string;
   artGlyph: string; // semantic key for custom SVG emblem
+  imageUrl?: string;
+  hiResImageUrl?: string;
 }
 
 export type DrillMode = 'setup' | 'sequence' | 'coinflip';

@@ -5,3 +5,7 @@ dist-ssr
 .DS_Store
 .wrangler
 .dev.vars*
+.env
+.env.*
+!.env.example
+*.tsbuildinfo

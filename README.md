@@ -22,14 +22,23 @@ npm install
 npm run dev
 ```
 
-## Deploying to Cloudflare Workers
+## Git and Cloudflare workflow
 
-PokeTrainer is configured for **Cloudflare Workers Static Assets** via `@cloudflare/vite-plugin` and `wrangler.jsonc`:
+The `main` branch on GitHub is the production source of truth. To develop and publish a change:
 
-- **Git-connected Workers Builds**: In the Cloudflare dashboard, go to **Workers & Pages → Create → Workers → Connect a Git repository**, select `tedfish/poketrainer`, and use:
-  - **Build command**: `npm run build`
-  - **Deploy command**: `npx wrangler deploy`
-- **Direct CLI deploy**:
-  ```bash
-  npm run deploy
-  ```
+```bash
+npm run dev
+npm run build
+git add -A
+git commit -m "Describe the change"
+git push origin main
+```
+
+PokeTrainer uses **Cloudflare Workers Static Assets** through `@cloudflare/vite-plugin` and `wrangler.jsonc`. To deploy pushes automatically, connect the existing Worker to GitHub once:
+
+1. In Cloudflare, open **Workers & Pages → poketrainer → Settings → Builds → Connect**.
+2. Select `tedfish/poketrainer` and set the production branch to `main`.
+3. Use **Build command** `npm run build`, **Deploy command** `npx wrangler deploy`, and leave the root directory at the repository root.
+4. Save the settings. Cloudflare Workers Builds handles deploy authentication; do not add a Cloudflare token to the repository.
+
+After connecting, pushes to `main` build and deploy to `https://poketrainer.tedfish.workers.dev`. Use `npm run deploy` only when you want to build and deploy directly from your local machine instead.

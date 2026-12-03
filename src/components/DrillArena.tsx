@@ -186,6 +186,7 @@ export function DrillArena({
                     compact
                     attachedEnergy={activePokemon.attachedEnergy}
                     badgeText="ACTIVE"
+                    actionLabel={onRemoveActive ? 'Remove' : undefined}
                     onSelect={onRemoveActive}
                     onInspect={onInspectCard}
                   />
@@ -209,6 +210,7 @@ export function DrillArena({
                         card={slot.card}
                         compact
                         attachedEnergy={slot.attachedEnergy}
+                        actionLabel={onRemoveBench ? 'Remove' : undefined}
                         onSelect={
                           onRemoveBench ? () => onRemoveBench(slot.card.id) : undefined
                         }
@@ -347,6 +349,15 @@ export function DrillArena({
                     selectable={isBasic && !evaluation}
                     selected={isActive || isBenched}
                     disabled={!isBasic || Boolean(evaluation)}
+                    actionLabel={
+                      isActive
+                        ? 'Remove'
+                        : isBenched
+                          ? 'Remove'
+                          : activeId
+                            ? 'Set bench'
+                            : 'Set active'
+                    }
                     badgeText={badge}
                     onSelect={isBasic ? handleSetupCardClick : undefined}
                     onInspect={onInspectCard}
@@ -438,6 +449,7 @@ export function DrillArena({
                       selectable={!evaluation && !isPlayed && remainingSteps > 0}
                       selected={isPlayed}
                       disabled={Boolean(evaluation) || isPlayed || remainingSteps === 0}
+                      actionLabel={isPlayed ? `Step ${stepIdx + 1}` : 'Play'}
                       badgeText={isPlayed ? `STEP ${stepIdx + 1}` : undefined}
                       onSelect={(c) => handleSequenceCardClick(drill, c)}
                       onInspect={onInspectCard}
