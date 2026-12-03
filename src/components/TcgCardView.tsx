@@ -219,30 +219,9 @@ export function TcgCardView({
       <button
         type="button"
         className={`tcg-card ${themeClass} ${hasArtwork ? 'has-artwork' : ''} ${selectable ? 'is-selectable' : ''} ${isZoomed ? 'is-zooming' : ''}`}
-        aria-label={`Press and hold to zoom ${card.name}${categoryLabel ? `, ${categoryLabel}` : ''}${card.hp ? `, ${card.hp} HP` : ''}${badgeText ? `, ${badgeText}` : ''}`}
-        onPointerDown={(event) => {
-          if (event.pointerType === 'mouse' && event.button !== 0) return;
-          if (event.pointerType === 'mouse') {
-            event.preventDefault();
-          }
-          event.currentTarget.setPointerCapture(event.pointerId);
-          setIsZoomed(true);
-        }}
-        onPointerUp={() => setIsZoomed(false)}
-        onPointerCancel={() => setIsZoomed(false)}
-        onLostPointerCapture={() => setIsZoomed(false)}
-        onKeyDown={(event) => {
-          if (event.key === ' ' || event.key === 'Enter') {
-            event.preventDefault();
-            setIsZoomed(true);
-          }
-        }}
-        onKeyUp={(event) => {
-          if (event.key === ' ' || event.key === 'Enter') {
-            setIsZoomed(false);
-          }
-        }}
-        onBlur={() => setIsZoomed(false)}
+        aria-label={`Tap to ${isZoomed ? 'close zoom for' : 'zoom'} ${card.name}${categoryLabel ? `, ${categoryLabel}` : ''}${card.hp ? `, ${card.hp} HP` : ''}${badgeText ? `, ${badgeText}` : ''}`}
+        aria-pressed={isZoomed}
+        onClick={() => setIsZoomed((zoomed) => !zoomed)}
         onContextMenu={(event) => event.preventDefault()}
       >
         {hasArtwork ? (
@@ -348,7 +327,7 @@ export function TcgCardView({
           <div
             className="tcg-zoom-overlay"
             role="presentation"
-            aria-hidden="true"
+            onClick={() => setIsZoomed(false)}
           >
             {hasZoomArtwork ? (
               <div className="tcg-zoom-card-frame">

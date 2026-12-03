@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Award, CheckCircle2, Flame, Library, RotateCcw, Sparkles, Target } from 'lucide-react';
+import { Award, CheckCircle2, Library, RotateCcw, Sparkles } from 'lucide-react';
 import { DRILLS } from './data/drills';
 import type { EvaluationGrade, TcgCard } from './types/tcg';
 import { DrillArena } from './components/DrillArena';
 import { CardInspectorDialog } from './components/CardInspectorDialog';
+import { PokeTrainerIcon, PokeTrainerWordmark } from './components/PokeTrainerBrand';
 
 const STORAGE_KEY = 'poketrainer_progress_v1';
 
@@ -65,10 +66,13 @@ export function App() {
       <header className="app-header">
         <div className="brand">
           <div className="brand-emblem" aria-hidden="true">
-            <Flame size={20} />
+            <PokeTrainerIcon variant="monogram" className="brand-emblem-svg" />
           </div>
-          <div>
-            <h1 className="brand-title">PokeTrainer</h1>
+          <div className="brand-copy">
+            <h1 className="brand-title">
+              <PokeTrainerWordmark className="brand-wordmark" />
+              <span className="visually-hidden">PokeTrainer</span>
+            </h1>
             <p className="brand-tagline">Pokémon TCG Opening-Move Studio</p>
           </div>
         </div>
@@ -188,7 +192,7 @@ export function App() {
           onClick={() => document.getElementById('main-arena')?.scrollIntoView({ behavior: 'smooth' })}
         >
           <span className="mobile-nav-primary-icon">
-            <Target size={21} aria-hidden="true" />
+            <PokeTrainerIcon variant="stacked" className="mobile-nav-brand-icon" />
           </span>
           <span>Arena</span>
         </button>

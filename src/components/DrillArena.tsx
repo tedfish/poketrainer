@@ -245,7 +245,10 @@ export function DrillArena({
   };
 
   return (
-    <section className="arena" aria-labelledby="drill-title">
+    <section
+      className={`arena ${drill.mode === 'coinflip' ? '' : 'arena-with-playmat'}`}
+      aria-labelledby="drill-title"
+    >
       {/* Drill Header */}
       <div className="arena-header">
         <div className="arena-badges">

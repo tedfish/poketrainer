@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="ptBg" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#1D448E" />
+      <stop offset="55%" stop-color="#0E214A" />
+      <stop offset="100%" stop-color="#071024" />
+    </radialGradient>
+    <linearGradient id="ptRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0.14" />
+    </linearGradient>
+    <linearGradient id="ptGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF366" />
+      <stop offset="38%" stop-color="#FFCB05" />
+      <stop offset="100%" stop-color="#EE9B00" />
+    </linearGradient>
+    <linearGradient id="ptBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3474D4" />
+      <stop offset="55%" stop-color="#2457B0" />
+      <stop offset="100%" stop-color="#173A80" />
+    </linearGradient>
+    <linearGradient id="ptRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#FFCB05" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0.5" />
+    </linearGradient>
+    <clipPath id="ptClip">
+      <rect x="0" y="0" width="512" height="512" rx="112" ry="112" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#ptClip)">
+    <rect x="0" y="0" width="512" height="512" fill="url(#ptBg)" />
+    <g transform="rotate(-14 256 256)">
+      <path d="M 56 244 A 200 200 0 0 1 456 244 Z" fill="url(#ptRed)" />
+      <path d="M 56 268 A 200 200 0 0 0 456 268 Z" fill="#93C5FD" fill-opacity="0.1" />
+      <circle cx="256" cy="256" r="200" fill="none" stroke="#60A5FA" stroke-opacity="0.22" stroke-width="10" />
+      <line x1="56" y1="256" x2="196" y2="256" stroke="#08132B" stroke-opacity="0.65" stroke-width="22" />
+      <line x1="316" y1="256" x2="456" y2="256" stroke="#08132B" stroke-opacity="0.65" stroke-width="22" />
+      <circle cx="256" cy="256" r="56" fill="#0C1C3D" fill-opacity="0.7" stroke="#60A5FA" stroke-opacity="0.28" stroke-width="12" />
+      <circle cx="256" cy="256" r="26" fill="#E0F2FE" fill-opacity="0.2" />
+    </g>
+    <g fill="#FFF3A1" fill-opacity="0.82">
+      <path d="M 432 70 L 437 84 L 451 89 L 437 94 L 432 108 L 427 94 L 413 89 L 427 84 Z" />
+      <path d="M 80 410 L 83.5 420 L 93.5 423.5 L 83.5 427 L 80 437 L 76.5 427 L 66.5 423.5 L 76.5 420 Z" fill-opacity="0.65" />
+    </g>
+    <g>
+    <g transform="translate(-8 13)">
+      <path d="M 8 5 L 55 2 C 74 2 84 14 82 32 C 80 51 67 61 46 61 L 34 60 L 31 89 L 4 89 L 9 32 Z M 34 21 L 33 42 L 47 42 C 54 42 57 38 57 31 C 57 24 53 21 46 21 Z" transform="translate(82 112) rotate(-8 100.1 128.7) scale(2.86)" fill="#0D1F4F" stroke="#0D1F4F" stroke-width="21" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 0 8 C 24 1 56 1 80 8 L 74 30 L 51 27 L 49 89 L 25 89 L 27 27 L 4 30 Z" transform="translate(242 140) rotate(7 95.9 123.30000000000001) scale(2.74)" fill="#0D1F4F" stroke="#0D1F4F" stroke-width="21" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+    <g transform="translate(-4 6.5)">
+      <path d="M 8 5 L 55 2 C 74 2 84 14 82 32 C 80 51 67 61 46 61 L 34 60 L 31 89 L 4 89 L 9 32 Z M 34 21 L 33 42 L 47 42 C 54 42 57 38 57 31 C 57 24 53 21 46 21 Z" transform="translate(82 112) rotate(-8 100.1 128.7) scale(2.86)" fill="#142E6E" stroke="#142E6E" stroke-width="19" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 0 8 C 24 1 56 1 80 8 L 74 30 L 51 27 L 49 89 L 25 89 L 27 27 L 4 30 Z" transform="translate(242 140) rotate(7 95.9 123.30000000000001) scale(2.74)" fill="#142E6E" stroke="#142E6E" stroke-width="19" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+    <g>
+      <path d="M 8 5 L 55 2 C 74 2 84 14 82 32 C 80 51 67 61 46 61 L 34 60 L 31 89 L 4 89 L 9 32 Z M 34 21 L 33 42 L 47 42 C 54 42 57 38 57 31 C 57 24 53 21 46 21 Z" transform="translate(82 112) rotate(-8 100.1 128.7) scale(2.86)" fill="url(#ptBlue)" stroke="url(#ptBlue)" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 0 8 C 24 1 56 1 80 8 L 74 30 L 51 27 L 49 89 L 25 89 L 27 27 L 4 30 Z" transform="translate(242 140) rotate(7 95.9 123.30000000000001) scale(2.74)" fill="url(#ptBlue)" stroke="url(#ptBlue)" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+    <g>
+      <g transform="translate(82 112) rotate(-8 100.1 128.7) scale(2.86)">
+        <path d="M 8 5 L 55 2 C 74 2 84 14 82 32 C 80 51 67 61 46 61 L 34 60 L 31 89 L 4 89 L 9 32 Z M 34 21 L 33 42 L 47 42 C 54 42 57 38 57 31 C 57 24 53 21 46 21 Z" transform="translate(-2.2 3.2)" fill="#143273" stroke="#143273" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M 8 5 L 55 2 C 74 2 84 14 82 32 C 80 51 67 61 46 61 L 34 60 L 31 89 L 4 89 L 9 32 Z M 34 21 L 33 42 L 47 42 C 54 42 57 38 57 31 C 57 24 53 21 46 21 Z" fill="#2052A8" stroke="#2052A8" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M 8 5 L 55 2 C 74 2 84 14 82 32 C 80 51 67 61 46 61 L 34 60 L 31 89 L 4 89 L 9 32 Z M 34 21 L 33 42 L 47 42 C 54 42 57 38 57 31 C 57 24 53 21 46 21 Z" fill="url(#ptGold)" fill-rule="evenodd" />
+      </g>
+      <g transform="translate(242 140) rotate(7 95.9 123.30000000000001) scale(2.74)">
+        <path d="M 0 8 C 24 1 56 1 80 8 L 74 30 L 51 27 L 49 89 L 25 89 L 27 27 L 4 30 Z" transform="translate(-2.2 3.2)" fill="#143273" stroke="#143273" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M 0 8 C 24 1 56 1 80 8 L 74 30 L 51 27 L 49 89 L 25 89 L 27 27 L 4 30 Z" fill="#2052A8" stroke="#2052A8" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M 0 8 C 24 1 56 1 80 8 L 74 30 L 51 27 L 49 89 L 25 89 L 27 27 L 4 30 Z" fill="url(#ptGold)" fill-rule="evenodd" />
+      </g>
+    </g>
+  </g>
+    <rect x="6" y="6" width="500" height="500" rx="106" ry="106" fill="none" stroke="url(#ptRim)" stroke-width="8" />
+  </g>
+</svg>
