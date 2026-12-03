@@ -22,10 +22,14 @@ npm install
 npm run dev
 ```
 
-## Production Build & Cloudflare Pages Deployment
+## Deploying to Cloudflare Workers
 
-This app builds to a static `dist/` bundle ready for **Cloudflare Pages**:
+PokeTrainer is configured for **Cloudflare Workers Static Assets** via `@cloudflare/vite-plugin` and `wrangler.jsonc`:
 
-- **Framework preset**: `Vite`
-- **Build command**: `npm run build`
-- **Build output directory**: `dist`
+- **Git-connected Workers Builds**: In the Cloudflare dashboard, go to **Workers & Pages → Create → Workers → Connect a Git repository**, select `tedfish/poketrainer`, and use:
+  - **Build command**: `npm run build`
+  - **Deploy command**: `npx wrangler deploy`
+- **Direct CLI deploy**:
+  ```bash
+  npm run deploy
+  ```
