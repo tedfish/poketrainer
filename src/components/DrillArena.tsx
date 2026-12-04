@@ -321,8 +321,7 @@ export function DrillArena({
               <div>
                 <h3 className="hand-title">Opening Hand (7 Cards)</h3>
                 <p className="hand-subtitle">
-                  Click Basic Pokémon to place them into your Active Spot and Bench. Click the{' '}
-                  <strong>i</strong> button on any card to inspect its text.
+                  Tap any card to zoom and inspect its text. Use the button below a Basic Pokémon to set your Active Spot and Bench.
                 </p>
               </div>
               {!evaluation && (
@@ -332,7 +331,8 @@ export function DrillArena({
                   disabled={!activeId}
                   onClick={() => submitSetup(drill)}
                 >
-                  Lock In Opening Board
+                  <span className="desktop-action-label">Lock In Opening Board</span>
+                  <span className="mobile-action-label">Lock In</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </button>
               )}
@@ -353,13 +353,11 @@ export function DrillArena({
                     selected={isActive || isBenched}
                     disabled={!isBasic || Boolean(evaluation)}
                     actionLabel={
-                      isActive
+                      isActive || isBenched
                         ? 'Remove'
-                        : isBenched
-                          ? 'Remove'
-                          : activeId
-                            ? 'Set bench'
-                            : 'Set active'
+                        : activeId
+                          ? 'Bench'
+                          : 'Active'
                     }
                     badgeText={badge}
                     onSelect={isBasic ? handleSetupCardClick : undefined}
@@ -423,7 +421,7 @@ export function DrillArena({
                   <h3 className="hand-title">Your Turn 1 Hand</h3>
                   <p className="hand-subtitle">
                     {remainingSteps > 0
-                      ? `Click ${remainingSteps} more ${remainingSteps === 1 ? 'card' : 'cards'} in the exact order you would play them.`
+                      ? `Play ${remainingSteps} more ${remainingSteps === 1 ? 'card' : 'cards'} in the exact order you would use them. Tap any card to zoom & inspect.`
                       : 'All 3 actions queued — ready to evaluate your sequence!'}
                   </p>
                 </div>

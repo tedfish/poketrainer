@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
 import {
   CheckCircle2,
   CircleDot,
   Crown,
   Flame,
-  Info,
   KeyRound,
   Leaf,
   Shield,
@@ -155,49 +153,14 @@ export function TcgCardView({
   onInspect,
 }: TcgCardViewProps) {
   const [imgError, setImgError] = useState(false);
-  const [hiResError, setHiResError] = useState(false);
-  const [hiResLoaded, setHiResLoaded] = useState(false);
-  const [isZoomed, setIsZoomed] = useState(false);
 
   const imageUrl = card.imageUrl ?? CARD_ARTWORK[card.id]?.imageUrl;
-  const hiResImageUrl = card.hiResImageUrl ?? CARD_ARTWORK[card.id]?.hiResImageUrl;
 
   useEffect(() => {
     setImgError(false);
-    setHiResError(false);
-    setHiResLoaded(false);
-  }, [imageUrl, hiResImageUrl]);
-
-  useEffect(() => {
-    if (!isZoomed) return;
-
-    const closeZoom = () => setIsZoomed(false);
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        closeZoom();
-      }
-    };
-    const onVisibilityChange = () => {
-      if (document.hidden) {
-        closeZoom();
-      }
-    };
-
-    window.addEventListener('blur', closeZoom);
-    window.addEventListener('keydown', onKeyDown);
-    document.addEventListener('visibilitychange', onVisibilityChange);
-
-    return () => {
-      window.removeEventListener('blur', closeZoom);
-      window.removeEventListener('keydown', onKeyDown);
-      document.removeEventListener('visibilitychange', onVisibilityChange);
-    };
-  }, [isZoomed]);
+  }, [imageUrl]);
 
   const hasArtwork = Boolean(imageUrl) && !imgError;
-  const showHiRes = Boolean(hiResImageUrl) && !hiResError && hiResImageUrl !== imageUrl;
-  const zoomFallbackUrl = hasArtwork ? imageUrl : undefined;
-  const hasZoomArtwork = showHiRes || Boolean(zoomFallbackUrl);
   const themeClass = getCardThemeClass(card);
   const categoryLabel =
     card.category === 'pokemon'
@@ -218,11 +181,9 @@ export function TcgCardView({
     >
       <button
         type="button"
-        className={`tcg-card ${themeClass} ${hasArtwork ? 'has-artwork' : ''} ${selectable ? 'is-selectable' : ''} ${isZoomed ? 'is-zooming' : ''}`}
-        aria-label={`Tap to ${isZoomed ? 'close zoom for' : 'zoom'} ${card.name}${categoryLabel ? `, ${categoryLabel}` : ''}${card.hp ? `, ${card.hp} HP` : ''}${badgeText ? `, ${badgeText}` : ''}`}
-        aria-pressed={isZoomed}
-        onClick={() => setIsZoomed((zoomed) => !zoomed)}
-        onContextMenu={(event) => event.preventDefault()}
+        className={`tcg-card ${themeClass} ${hasArtwork ? 'has-artwork' : ''} ${selectable ? 'is-selectable' : ''}`}
+        aria-label={`Inspect ${card.name}${categoryLabel ? `, ${categoryLabel}` : ''}${card.hp ? `, ${card.hp} HP` : ''}${badgeText ? `, ${badgeText}` : ''}`}
+        onClick={() => onInspect(card)}
       >
         {hasArtwork ? (
           <>
@@ -292,22 +253,6 @@ export function TcgCardView({
 
       {badgeText && <span className="tcg-card-badge">{badgeText}</span>}
 
-      <div className="tcg-card-actions">
-        <button
-          type="button"
-          className="tcg-inspect-btn"
-          aria-label={`Inspect ${card.name} details`}
-          title="Card details"
-          onClick={(e) => {
-            e.stopPropagation();
-            onInspect(card);
-          }}
-        >
-          <Info size={14} aria-hidden="true" />
-          <span>Info</span>
-        </button>
-      </div>
-
       {actionLabel && onSelect && (
         <button
           type="button"
@@ -317,91 +262,10 @@ export function TcgCardView({
           disabled={disabled}
           onClick={() => onSelect(card)}
         >
-          {selected ? <CheckCircle2 size={13} aria-hidden="true" /> : <Target size={13} aria-hidden="true" />}
+          {selected ? <CheckCircle2 size={12} aria-hidden="true" /> : <Target size={12} aria-hidden="true" />}
           <span>{actionLabel}</span>
         </button>
       )}
-
-      {isZoomed &&
-        createPortal(
-          <div
-            className="tcg-zoom-overlay"
-            role="presentation"
-            onClick={() => setIsZoomed(false)}
-          >
-            {hasZoomArtwork ? (
-              <div className="tcg-zoom-card-frame">
-                {zoomFallbackUrl && (
-                  <img
-                    src={zoomFallbackUrl}
-                    alt=""
-                    className="tcg-zoom-card-img"
-                    decoding="async"
-                  />
-                )}
-                {showHiRes && hiResImageUrl && (
-                  <img
-                    src={hiResImageUrl}
-                    alt={`${card.name} full-screen preview`}
-                    className={
-                      zoomFallbackUrl
-                        ? `tcg-zoom-card-img tcg-zoom-card-img-hires ${hiResLoaded ? 'is-loaded' : ''}`
-                        : 'tcg-zoom-card-img'
-                    }
-                    decoding="async"
-                    onLoad={() => setHiResLoaded(true)}
-                    onError={() => setHiResError(true)}
-                  />
-                )}
-              </div>
-            ) : (
-              <div className={`tcg-card ${themeClass} tcg-zoom-fallback-card`}>
-                <span className="tcg-card-sheen" aria-hidden="true" />
-
-                <div className="tcg-card-top">
-                  <span className="tcg-card-pill">{categoryLabel}</span>
-                  {card.hp !== undefined ? (
-                    <span className="tcg-card-hp">
-                      <span className="tcg-hp-label">HP</span>
-                      {card.hp}
-                    </span>
-                  ) : (
-                    <span className="tcg-card-kind-dot" aria-hidden="true" />
-                  )}
-                </div>
-
-                <div className="tcg-card-name">{card.name}</div>
-
-                <div className="tcg-card-art" aria-hidden="true">
-                  <div className="tcg-art-ring">
-                    <CardArtwork glyph={card.artGlyph} />
-                  </div>
-                  {card.isRuleBox && <span className="tcg-rulebox-tag">2-PRIZE</span>}
-                </div>
-
-                <div className="tcg-card-body">
-                  <p className="tcg-card-preview">{previewText}</p>
-                </div>
-
-                <div className="tcg-card-footer">
-                  {card.retreatCost !== undefined ? (
-                    <span className="tcg-retreat">Retreat {card.retreatCost}</span>
-                  ) : (
-                    <span className="tcg-retreat">
-                      {card.energyType ? ENERGY_LABELS[card.energyType] : 'Trainer'}
-                    </span>
-                  )}
-                  {attachedEnergy.length > 0 && (
-                    <span className="tcg-energy-count" title="Attached Energy">
-                      +{attachedEnergy.length}E
-                    </span>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>,
-          document.body,
-        )}
     </div>
   );
 }
