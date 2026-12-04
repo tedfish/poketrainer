@@ -175,13 +175,23 @@ export function TcgCardView({
       ? `${card.attack.name}${card.attack.damage ? ` · ${card.attack.damage}` : ''}`
       : card.effectText ?? '';
 
+  const actionTone = selected
+    ? 'is-selected'
+    : actionLabel === 'Active'
+      ? 'is-tone-active'
+      : actionLabel === 'Bench'
+        ? 'is-tone-bench'
+        : actionLabel === 'Play'
+          ? 'is-tone-play'
+          : '';
+
   return (
     <div
       className={`tcg-card-shell ${compact ? 'is-compact' : ''} ${selected ? 'is-selected' : ''} ${selectable ? 'is-selectable' : ''}`}
     >
       <button
         type="button"
-        className={`tcg-card ${themeClass} ${hasArtwork ? 'has-artwork' : ''} ${selectable ? 'is-selectable' : ''}`}
+        className={`tcg-card ${themeClass} ${hasArtwork ? 'has-artwork' : ''} ${card.isRuleBox ? 'is-rulebox' : ''} ${selectable ? 'is-selectable' : ''}`}
         aria-label={`Inspect ${card.name}${categoryLabel ? `, ${categoryLabel}` : ''}${card.hp ? `, ${card.hp} HP` : ''}${badgeText ? `, ${badgeText}` : ''}`}
         onClick={() => onInspect(card)}
       >
@@ -256,7 +266,7 @@ export function TcgCardView({
       {actionLabel && onSelect && (
         <button
           type="button"
-          className={`tcg-card-action ${selected ? 'is-selected' : ''}`}
+          className={`tcg-card-action ${actionTone}`}
           aria-label={`${actionLabel} ${card.name}`}
           aria-pressed={selectable ? selected : undefined}
           disabled={disabled}

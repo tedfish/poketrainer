@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Minus, Plus, RotateCcw, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import type { TcgCard } from '../types/tcg';
 import { CARD_ARTWORK, getCardThemeClass } from './TcgCardView';
 
@@ -11,31 +11,12 @@ interface CardInspectorDialogProps {
 export function CardInspectorDialog({ card, onClose }: CardInspectorDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [imgError, setImgError] = useState(false);
-  const [zoom, setZoom] = useState(1);
+  const [isFullScreen, setIsFullScreen] = useState(false);
 
   useEffect(() => {
     setImgError(false);
-    setZoom(1);
+    setIsFullScreen(false);
   }, [card?.id]);
-
-  const zoomLevels = [1, 1.25, 1.5, 2];
-  const changeZoom = (nextZoom: number) => {
-    setZoom(Math.max(1, Math.min(2, nextZoom)));
-  };
-  const zoomIn = () => {
-    const nextIndex = zoomLevels.findIndex((level) => level > zoom);
-    changeZoom(nextIndex === -1 ? 2 : zoomLevels[nextIndex]);
-  };
-  const zoomOut = () => {
-    let nextIndex = -1;
-    for (let index = zoomLevels.length - 1; index >= 0; index -= 1) {
-      if (zoomLevels[index] < zoom) {
-        nextIndex = index;
-        break;
-      }
-    }
-    changeZoom(nextIndex === -1 ? 1 : zoomLevels[nextIndex]);
-  };
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -95,19 +76,14 @@ export function CardInspectorDialog({ card, onClose }: CardInspectorDialogProps)
       className={`inspector-dialog ${showArtwork ? 'has-artwork' : ''}`}
       aria-labelledby="inspector-card-title"
       {...({ closedby: 'any' } as Record<string, string>)}
-      onKeyDown={(event) => {
-        if (event.key === '+' || event.key === '=') {
+      onCancel={(event) => {
+        if (isFullScreen) {
           event.preventDefault();
-          zoomIn();
-        } else if (event.key === '-') {
-          event.preventDefault();
-          zoomOut();
-        } else if (event.key === '0') {
-          event.preventDefault();
-          setZoom(1);
+          setIsFullScreen(false);
         }
       }}
       onClose={() => {
+        setIsFullScreen(false);
         if (dialogRef.current) {
           dialogRef.current.returnValue = '';
         }
@@ -142,52 +118,20 @@ export function CardInspectorDialog({ card, onClose }: CardInspectorDialogProps)
           <div className={`inspector-layout ${showArtwork ? 'has-artwork' : ''}`}>
             {showArtwork && (
               <div className="inspector-artwork-pane">
-                <div className={`inspector-zoom-scroll zoom-${Math.round(zoom * 100)}`}>
-                  <button
-                    type="button"
-                    className="inspector-card-zoom-target"
-                    aria-label={zoom === 1 ? `Zoom in on ${card.name}` : `Zoom out on ${card.name}`}
-                    onClick={() => (zoom === 1 ? zoomIn() : setZoom(1))}
-                  >
-                    <img
-                      src={artSrc}
-                      alt={`${card.name} Pokémon TCG card`}
-                      className="inspector-card-img"
-                      decoding="async"
-                      onError={() => setImgError(true)}
-                    />
-                  </button>
-                </div>
-                <div className="inspector-zoom-controls" aria-label="Card zoom controls">
-                  <button
-                    type="button"
-                    className="inspector-zoom-btn"
-                    aria-label="Zoom out"
-                    disabled={zoom === 1}
-                    onClick={zoomOut}
-                  >
-                    <Minus size={15} aria-hidden="true" />
-                  </button>
-                  <span className="inspector-zoom-level">{Math.round(zoom * 100)}%</span>
-                  <button
-                    type="button"
-                    className="inspector-zoom-btn"
-                    aria-label="Zoom in"
-                    disabled={zoom === 2}
-                    onClick={zoomIn}
-                  >
-                    <Plus size={15} aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    className="inspector-zoom-btn inspector-zoom-reset"
-                    aria-label="Reset card zoom"
-                    disabled={zoom === 1}
-                    onClick={() => setZoom(1)}
-                  >
-                    <RotateCcw size={14} aria-hidden="true" />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className="inspector-card-zoom-target"
+                  aria-label={`View ${card.name} full screen`}
+                  onClick={() => setIsFullScreen(true)}
+                >
+                  <img
+                    src={artSrc}
+                    alt={`${card.name} Pokémon TCG card`}
+                    className="inspector-card-img"
+                    decoding="async"
+                    onError={() => setImgError(true)}
+                  />
+                </button>
               </div>
             )}
 
@@ -241,6 +185,21 @@ export function CardInspectorDialog({ card, onClose }: CardInspectorDialogProps)
             </div>
           </div>
         </div>
+      )}
+      {card && isFullScreen && showArtwork && (
+        <button
+          type="button"
+          className="inspector-fullscreen-overlay"
+          aria-label={`Close full-screen ${card.name} view`}
+          onClick={() => setIsFullScreen(false)}
+        >
+          <img
+            src={artSrc}
+            alt={`${card.name} Pokémon TCG card`}
+            className="inspector-fullscreen-img"
+            decoding="async"
+          />
+        </button>
       )}
     </dialog>
   );

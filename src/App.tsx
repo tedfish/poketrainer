@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Award, CheckCircle2, Library, RotateCcw, Sparkles } from 'lucide-react';
+import { Award, CheckCircle2, Library, RotateCcw, Sparkles, X } from 'lucide-react';
 import { DRILLS } from './data/drills';
 import type { EvaluationGrade, TcgCard } from './types/tcg';
 import { DrillArena } from './components/DrillArena';
@@ -20,11 +20,50 @@ function loadProgress(): ProgressMap {
   }
 }
 
+function PokeballGlyph({
+  filled = false,
+  className = '',
+}: {
+  filled?: boolean;
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      aria-hidden="true"
+      fill="none"
+    >
+      <circle cx="12" cy="12" r="10" fill={filled ? '#0f172a' : 'none'} stroke="currentColor" strokeWidth="2" />
+      <path
+        d="M2.2 12A9.8 9.8 0 0 1 21.8 12H15a3 3 0 0 0-6 0H2.2Z"
+        fill={filled ? '#ef4444' : 'currentColor'}
+        fillOpacity={filled ? 1 : 0.25}
+      />
+      <path
+        d="M21.8 12A9.8 9.8 0 0 1 2.2 12H9a3 3 0 0 0 6 0h6.8Z"
+        fill={filled ? '#f8fafc' : 'none'}
+      />
+      <line x1="2" y1="12" x2="9" y2="12" stroke="currentColor" strokeWidth="2" />
+      <line x1="15" y1="12" x2="22" y2="12" stroke="currentColor" strokeWidth="2" />
+      <circle
+        cx="12"
+        cy="12"
+        r="3"
+        fill={filled ? '#ffcb05' : 'none'}
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+    </svg>
+  );
+}
+
 export function App() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [progress, setProgress] = useState<ProgressMap>(loadProgress);
   const [inspectedCard, setInspectedCard] = useState<TcgCard | null>(null);
   const [drillDrawerOpen, setDrillDrawerOpen] = useState(false);
+  const [badgesSheetOpen, setBadgesSheetOpen] = useState(false);
 
   const currentDrill = DRILLS[selectedIndex];
   const masteredCount = DRILLS.filter((d) => progress[d.id] === 'optimal').length;
@@ -55,6 +94,12 @@ export function App() {
   const handleResetProgress = () => {
     setProgress({});
     setSelectedIndex(0);
+    setBadgesSheetOpen(false);
+  };
+
+  const closeSheets = () => {
+    setDrillDrawerOpen(false);
+    setBadgesSheetOpen(false);
   };
 
   return (
@@ -73,17 +118,33 @@ export function App() {
               <PokeTrainerWordmark className="brand-wordmark" />
               <span className="visually-hidden">PokeTrainer</span>
             </h1>
-            <p className="brand-tagline">Pokémon TCG Opening-Move Studio</p>
+            <p className="brand-tagline">Pokémon TCG Opening-Move League</p>
           </div>
         </div>
 
         <div className="header-stats" aria-label="Training mastery progress">
-          <div className="stat-pill">
-            <Award size={16} className="stat-icon" aria-hidden="true" />
-            <span>
-              <strong>{masteredCount}</strong>/{DRILLS.length} Optimal
+          <button
+            type="button"
+            className="stat-pill"
+            onClick={() => {
+              setDrillDrawerOpen(false);
+              setBadgesSheetOpen((open) => !open);
+            }}
+            aria-expanded={badgesSheetOpen}
+          >
+            <span className="badge-pips" aria-hidden="true">
+              {DRILLS.map((drill) => (
+                <span
+                  key={drill.id}
+                  className={`badge-pip ${progress[drill.id] === 'optimal' ? 'is-earned' : progress[drill.id] ? 'is-tried' : ''}`}
+                />
+              ))}
             </span>
-          </div>
+            <span className="stat-pill-text">
+              <strong>{masteredCount}</strong>/{DRILLS.length}
+              <span className="stat-pill-label"> Badges</span>
+            </span>
+          </button>
           <div className="progress-track" aria-hidden="true">
             <div className="progress-fill" style={{ inlineSize: `${masteryPct}%` }} />
           </div>
@@ -101,24 +162,35 @@ export function App() {
       </header>
 
       <div className="app-body">
-        {drillDrawerOpen && (
+        {(drillDrawerOpen || badgesSheetOpen) && (
           <button
             type="button"
             className="mobile-drawer-backdrop"
-            aria-label="Close drill menu"
-            onClick={() => setDrillDrawerOpen(false)}
+            aria-label="Close menu"
+            onClick={closeSheets}
           />
         )}
         <aside
           className={`drill-sidebar ${drillDrawerOpen ? 'is-open' : ''}`}
           aria-label="Opening-move drills"
         >
+          <div className="sheet-handle" aria-hidden="true" />
           <div className="sidebar-header">
-            <span className="sidebar-eyebrow">
-              <Sparkles size={14} aria-hidden="true" />
-              Curriculum
-            </span>
-            <h2 className="sidebar-title">Starting Moves</h2>
+            <div>
+              <span className="sidebar-eyebrow">
+                <Sparkles size={14} aria-hidden="true" />
+                League Curriculum
+              </span>
+              <h2 className="sidebar-title">Opening-Move Trials</h2>
+            </div>
+            <button
+              type="button"
+              className="sheet-close-btn"
+              aria-label="Close drill list"
+              onClick={() => setDrillDrawerOpen(false)}
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
           </div>
 
           <nav aria-label="Drill list">
@@ -130,7 +202,7 @@ export function App() {
                   <li key={drill.id}>
                     <button
                       type="button"
-                      className={`drill-nav-item ${isActive ? 'is-active' : ''}`}
+                      className={`drill-nav-item ${isActive ? 'is-active' : ''} ${grade === 'optimal' ? 'is-mastered' : ''}`}
                       aria-current={isActive ? 'step' : undefined}
                       onClick={() => {
                         setSelectedIndex(idx);
@@ -139,7 +211,7 @@ export function App() {
                     >
                       <span className="drill-nav-num">
                         {grade === 'optimal' ? (
-                          <CheckCircle2 size={16} className="nav-check" aria-hidden="true" />
+                          <PokeballGlyph filled className="nav-pokeball" />
                         ) : (
                           String(drill.number).padStart(2, '0')
                         )}
@@ -147,9 +219,12 @@ export function App() {
                       <span className="drill-nav-text">
                         <span className="drill-nav-title">{drill.title}</span>
                         <span className="drill-nav-meta">
-                          {drill.categoryLabel} · {drill.difficulty}
+                          {drill.archetype} · {drill.difficulty}
                         </span>
                       </span>
+                      {grade === 'optimal' && (
+                        <CheckCircle2 size={16} className="nav-check-trailing" aria-hidden="true" />
+                      )}
                     </button>
                   </li>
                 );
@@ -157,6 +232,72 @@ export function App() {
             </ul>
           </nav>
         </aside>
+
+        {/* Mobile Trainer Card / Badges Bottom Sheet */}
+        <section
+          className={`badges-sheet ${badgesSheetOpen ? 'is-open' : ''}`}
+          aria-label="Trainer Card Progress"
+          aria-hidden={!badgesSheetOpen}
+        >
+          <div className="sheet-handle" aria-hidden="true" />
+          <div className="sidebar-header">
+            <div>
+              <span className="sidebar-eyebrow">
+                <Award size={14} aria-hidden="true" />
+                Trainer Card
+              </span>
+              <h2 className="sidebar-title">League Mastery ({masteryPct}%)</h2>
+            </div>
+            <button
+              type="button"
+              className="sheet-close-btn"
+              aria-label="Close trainer card"
+              onClick={() => setBadgesSheetOpen(false)}
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="badge-case-grid">
+            {DRILLS.map((drill, idx) => {
+              const grade = progress[drill.id];
+              const isMastered = grade === 'optimal';
+              return (
+                <button
+                  key={drill.id}
+                  type="button"
+                  className={`badge-case-slot ${isMastered ? 'is-earned' : grade ? 'is-tried' : ''}`}
+                  onClick={() => {
+                    setSelectedIndex(idx);
+                    setBadgesSheetOpen(false);
+                  }}
+                >
+                  <PokeballGlyph filled={isMastered} className="badge-case-ball" />
+                  <span className="badge-case-num">#{drill.number}</span>
+                  <span className="badge-case-name">{drill.archetype}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="badges-sheet-footer">
+            <p className="badges-sheet-note">
+              {masteredCount === DRILLS.length
+                ? 'Champion rank! You mastered every opening-move trial.'
+                : `Earn Optimal lines on all ${DRILLS.length} trials to complete your Badge Case.`}
+            </p>
+            {completedCount > 0 && (
+              <button
+                type="button"
+                className="btn-ghost btn-sm"
+                onClick={handleResetProgress}
+              >
+                <RotateCcw size={14} aria-hidden="true" />
+                Reset Progress
+              </button>
+            )}
+          </div>
+        </section>
 
         <main id="main-arena" tabIndex={-1} className="app-main">
           <DrillArena
@@ -181,27 +322,37 @@ export function App() {
         <button
           type="button"
           className={drillDrawerOpen ? 'is-active' : ''}
-          onClick={() => setDrillDrawerOpen((open) => !open)}
+          onClick={() => {
+            setBadgesSheetOpen(false);
+            setDrillDrawerOpen((open) => !open);
+          }}
         >
           <Library size={20} aria-hidden="true" />
-          <span>Drills</span>
+          <span>Trials</span>
         </button>
         <button
           type="button"
-          className="mobile-nav-primary"
-          onClick={() => document.getElementById('main-arena')?.scrollIntoView({ behavior: 'smooth' })}
+          className={`mobile-nav-primary ${!drillDrawerOpen && !badgesSheetOpen ? 'is-active' : ''}`}
+          onClick={closeSheets}
         >
-          <span className="mobile-nav-primary-icon">
-            <PokeTrainerIcon variant="stacked" className="mobile-nav-brand-icon" />
+          <span className="mobile-nav-pokeball" aria-hidden="true">
+            <span className="pokeball-top" />
+            <span className="pokeball-band" />
+            <span className="pokeball-bottom" />
+            <span className="pokeball-core" />
           </span>
-          <span>Arena</span>
+          <span>Battle Mat</span>
         </button>
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className={badgesSheetOpen ? 'is-active' : ''}
+          onClick={() => {
+            setDrillDrawerOpen(false);
+            setBadgesSheetOpen((open) => !open);
+          }}
         >
           <Award size={20} aria-hidden="true" />
-          <span>{masteryPct}%</span>
+          <span>Badges {masteredCount}/{DRILLS.length}</span>
         </button>
       </nav>
     </div>
