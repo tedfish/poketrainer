@@ -54,6 +54,14 @@ const PTCG_SETS: Record<string, [string, number]> = {
   doubleTurbo: ['swsh9', 151],
   budew: ['sv8pt5', 4],
   radiantGreninja: ['swsh10', 46],
+  charizardEx: ['sv3', 125],
+  pidgeotEx: ['sv3', 164],
+  dragapultEx: ['sv6', 130],
+  bloodmoonUrsalunaEx: ['sv6', 141],
+  iono: ['sv2', 185],
+  bossOrders: ['sv2', 172],
+  tmEvolution: ['sv4', 178],
+  fightingEnergy: ['sve', 6],
 };
 
 export const CARD_ARTWORK: Record<string, { imageUrl: string; hiResImageUrl: string }> =

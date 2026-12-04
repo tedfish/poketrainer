@@ -124,3 +124,44 @@ export interface EvaluationResult {
   summary: string;
   notes: string[];
 }
+
+export type AppGameMode = 'trials' | 'gauntlet';
+
+export type GauntletDeckStyle = 'evolution' | 'aggro';
+
+export interface GauntletDeckEntry {
+  cardId: string;
+  count: number;
+}
+
+export interface GauntletDeck {
+  id: string;
+  name: string;
+  shortName: string;
+  style: GauntletDeckStyle;
+  preferredTurnOrder: 'Going 1st' | 'Going 2nd';
+  tagline: string;
+  entries: GauntletDeckEntry[];
+}
+
+export interface GauntletCardInstance {
+  uid: string;
+  card: TcgCard;
+}
+
+export interface GauntletHandDeal {
+  dealNumber: number;
+  deck: GauntletDeck;
+  turnOrder: 'Going 1st' | 'Going 2nd';
+  mulligans: number;
+  hand: GauntletCardInstance[];
+  remainingDeckCount: number;
+}
+
+export interface GauntletStats {
+  currentStreak: number;
+  bestStreak: number;
+  handsPlayed: number;
+  optimalHands: number;
+  totalMulligans: number;
+}

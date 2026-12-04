@@ -13,7 +13,8 @@ A focused, interactive **Pokémon Trading Card Game** trainer for mastering star
   5. *Prize-Check Before You Arven* (Dragapult ex — Information-First Sequencing)
   6. *The Lumineon V Setup Trap* (Lugia VSTAR — Keeping Come-Into-Play Basics in Hand)
 - **Instant Coaching Feedback**: Every drill evaluates your line (`Optimal`, `Good`, or `Needs Adjustment`) with clear explanations and takeaways.
-- **Local Progress Tracking**: Mastery progress persists in `localStorage`.
+- **Opening Hand Gauntlet Mode**: Endless game mode that shuffles 5 full 60-card competitive archetypes (`Charizard ex`, `Dragapult ex`, `Raging Bolt ex`, `Gardevoir ex`, `Miraidon ex`), simulates real tabletop mulligans, deals live 7-card hands, grades your Active/Bench/Keep-in-Hand setup, and tracks your Optimal Streak.
+- **Local Progress Tracking**: Trial badges and Gauntlet streaks persist in `localStorage`.
 
 ## Local Development
 
